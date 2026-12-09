@@ -140,6 +140,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .m1{background:radial-gradient(circle at 70% 30%,#3b1d7a 0,transparent 55%),radial-gradient(circle at 20% 80%,#00b8d4 0,transparent 50%),#080812}
 .m2{background:radial-gradient(circle at 25% 25%,#ff3d9a 0,transparent 50%),radial-gradient(circle at 80% 80%,#ffb300 0,transparent 50%),#0f0810}
 .m3{background:radial-gradient(circle at 50% 40%,#00e676 0,transparent 55%),radial-gradient(circle at 85% 15%,#00b8d4 0,transparent 45%),#06100c}
+.m4{background:radial-gradient(circle at 25% 30%,#789575 0,transparent 55%),radial-gradient(circle at 85% 80%,#E5E8CE 0,transparent 45%),#0b100b}
+.m4 b{color:#E5E8CE}.m4 small{color:#a9b59a}
+.m4 .pins em{background:#789575;box-shadow:0 0 0 6px #78957533}
 .scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#00e5ff,transparent);animation:scan 3s ease-in-out infinite}
 @keyframes scan{0%,100%{top:12%}50%{top:88%}}
 .bars{display:flex;align-items:flex-end;gap:8px;height:60px;margin-top:12px}
