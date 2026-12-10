@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   filter:grayscale(1) contrast(2.6) brightness(.8);
   transition:transform .4s ease;
 }
-.logo:hover img{transform:scale(1.1) rotate(-90deg)}
+.logo:hover img{transform:scale(1.1) rotate(-810deg)}
 .nav nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 .nav nav a{font:500 14px var(--mono);color:var(--dim);transition:.25s;position:relative}
 .nav nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:.3s}
