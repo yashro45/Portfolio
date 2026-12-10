@@ -224,4 +224,30 @@
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
   if (reduce) frame(0); else requestAnimationFrame(frame);
   new IntersectionObserver(([e]) => { canvas.style.visibility = e.isIntersecting ? 'visible' : 'hidden'; }).observe(hero);
+  /* ---------- contact: copy email + send form (opens your email app) ---------- */
+  const MAIL = 'yashguptast00@gmail.com';
+  const copyBtn = $('#copyMail');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MAIL); }
+    catch (_) { const t = document.createElement('textarea'); t.value = MAIL; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const b = $('#mailText'); b.textContent = 'Copied!'; copyBtn.classList.add('done');
+    setTimeout(() => { b.textContent = MAIL; copyBtn.classList.remove('done'); }, 1600);
+  });
+
+  const form = $('#contactForm'), statusEl = $('#formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#cName').value.trim(), email = $('#cEmail').value.trim(), msg = $('#cMsg').value.trim();
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $('#cEmail').classList.toggle('invalid', !okEmail);
+    $('#cMsg').classList.toggle('invalid', !msg);
+    if (!okEmail || !msg) { statusEl.className = 'status mono err'; statusEl.textContent = 'Please add a valid email and a message.'; return; }
+    const subject = 'Portfolio message from ' + (name || email);
+    const body = (name ? 'Name: ' + name + '\n' : '') + 'Email: ' + email + '\n\n' + msg;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.body.append(a); a.click(); a.remove();
+    statusEl.className = 'status mono ok'; statusEl.textContent = 'Opening your email app...';
+    form.reset();
+  });
 })();

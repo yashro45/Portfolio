@@ -222,3 +222,37 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;font
   .dot{left:-38px}
   .wrap{padding-top:80px}
 }
+/* ---------- contact (form) ---------- */
+.contact-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.contact-lead{font:500 clamp(18px,2vw,22px)/1.4 var(--display);color:var(--ink-2);margin-bottom:26px}
+.contact-left svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.copybox,.callbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:14px;text-align:left;color:var(--ink-2);margin-bottom:14px}
+.copybox::after,.callbtn::after,.icon::after{border:1px solid var(--line-2);background:#000}
+.copybox:hover::after,.callbtn:hover::after,.icon:hover::after,.copybox.on::after,.callbtn.on::after,.icon.on::after{border-color:transparent}
+.copybox small{display:block;font-size:12px;color:var(--dim)}
+.copybox b{font:600 clamp(15px,1.6vw,18px) var(--display);color:var(--ink);word-break:break-all}
+.copybox.done b{background:var(--accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.callbtn{font:600 16px var(--display);color:var(--ink)}
+.callbtn span{display:flex;align-items:center;gap:12px}
+.callbtn>svg{transition:.3s}.callbtn:hover>svg{translate:3px -3px}
+.icons{display:flex;gap:10px;margin:22px 0 22px}
+.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;color:var(--ink-2);transition:.3s}
+.icon:hover{color:var(--ink);transform:translateY(-3px)}
+.open{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
+.open i{width:9px;height:9px;border-radius:50%;background:#444;transition:.4s}
+.contact-left:hover .open i{background:#4ade80;box-shadow:0 0 0 5px #4ade8026;animation:ping2 2s infinite}
+@keyframes ping2{50%{box-shadow:0 0 0 9px #4ade8000}}
+.cform{display:flex;flex-direction:column;gap:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cform label{display:flex;flex-direction:column;gap:8px;font:500 13px var(--mono);color:var(--ink-2)}
+.cform label em{font-style:normal;color:var(--dim)}
+.cform label span{white-space:nowrap}
+.cform input,.cform textarea{width:100%;font:16px var(--body);color:var(--ink);background:#050505;border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;outline:none;resize:vertical;transition:.3s}
+.cform input::placeholder,.cform textarea::placeholder{color:#4a4a4a}
+.cform input:focus,.cform textarea:focus{border-color:#7c4dff;box-shadow:0 0 0 4px #7c4dff22;background:#080808}
+.cform .invalid{border-color:#ff3d9a;box-shadow:0 0 0 4px #ff3d9a1f}
+.send-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cform .btn{cursor:pointer}
+.status{font-size:13px;color:var(--dim)}
+.status.ok{color:#4ade80}.status.err{color:#ff3d9a}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
