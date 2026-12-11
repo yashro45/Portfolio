@@ -234,20 +234,40 @@
     setTimeout(() => { b.textContent = MAIL; copyBtn.classList.remove('done'); }, 1600);
   });
 
-  const form = $('#contactForm'), statusEl = $('#formStatus');
-  form.addEventListener('submit', (e) => {
+    const form = $('#contactForm'), statusEl = $('#formStatus'), sendBtn = $('.cform .btn');
+  const say = (cls, txt) => { statusEl.className = 'status mono ' + cls; statusEl.textContent = txt; };
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#cHoney').value) return;                       // spam trap: bots fill this hidden field
     const name = $('#cName').value.trim(), email = $('#cEmail').value.trim(), msg = $('#cMsg').value.trim();
     const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     $('#cEmail').classList.toggle('invalid', !okEmail);
     $('#cMsg').classList.toggle('invalid', !msg);
-    if (!okEmail || !msg) { statusEl.className = 'status mono err'; statusEl.textContent = 'Please add a valid email and a message.'; return; }
+    if (!okEmail || !msg) { say('err', 'Please add a valid email and a message.'); return; }
+
     const subject = 'Portfolio message from ' + (name || email);
-    const body = (name ? 'Name: ' + name + '\n' : '') + 'Email: ' + email + '\n\n' + msg;
-    const a = document.createElement('a');
-    a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.body.append(a); a.click(); a.remove();
-    statusEl.className = 'status mono ok'; statusEl.textContent = 'Opening your email app...';
-    form.reset();
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; say('', '');
+    try {
+      // sends straight to your inbox through FormSubmit (free, no signup)
+      const res = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name || '(not given)', email, message: msg, _subject: subject, _replyto: email, _template: 'table', _captcha: 'false' })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'send failed');
+      say('ok', 'Message sent! Thank you, I will reply soon.');
+      form.reset();
+    } catch (err) {
+      // backup: open the visitor's email app with everything filled in
+      const body = (name ? 'Name: ' + name + '\n' : '') + 'Email: ' + email + '\n\n' + msg;
+      const a = document.createElement('a');
+      a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.body.append(a); a.click(); a.remove();
+      say('err', 'Could not send directly. Opening your email app, or write to ' + MAIL);
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = 'Send message';
+    }
   });
+  
 })();
